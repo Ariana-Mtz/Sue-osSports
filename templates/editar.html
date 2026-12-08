@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar</title>
+    <style>
+        body { font-family: Arial; background: #fff0f5; padding: 20px; }
+        .caja { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 15px; }
+        input, textarea { width: 100%; padding: 10px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background: #ff69b4; color: white; border: none; padding: 12px; width: 100%; border-radius: 10px; font-size: 16px; cursor: pointer; }
+        a { display: block; text-align: center; margin-top: 10px; color: #555; }
+        label { font-weight: bold; font-size: 14px; }
+        hr { border: none; border-top: 1px dashed #ffb6d9; margin: 15px 0; }
+    </style>
+</head>
+<body>
+<div class="caja">
+    <h2>✏️ Editar {{ titulo_pagina }}</h2>
+
+    <form method="POST">
+        <!-- SI ES UN DEPORTE -->
+        {% if info %}
+            <label>Título:</label>
+            <input type="text" name="titulo" value="{{ info.titulo }}" required>
+
+            <label>Descripción:</label>
+            <textarea name="descripcion" rows="6" required>{{ info.descripcion }}</textarea>
+        {% endif %}
+
+        <!-- SI ES UN HORARIO - CORREGIDO -->
+        {% if h %}
+            <label>Deporte:</label>
+            <input type="text" name="deporte" value="{{ h.deporte }}" readonly>
+
+            <label>Día:</label>
+            <input type="text" name="dia" value="{{ h.dia }}" required>
+
+            <label>Coach:</label>
+            <input type="text" name="coach" value="{{ h.coach }}" required>
+
+            <label>Precio:</label>
+            <input type="text" name="precio" value="{{ h.precio }}" required>
+        {% endif %}
+
+        <!-- SI ES UN EVENTO - CORREGIDO COMPLETO -->
+        {% if e %}
+            <label>Título del evento:</label>
+            <input type="text" name="titulo" value="{{ e.titulo }}" required>
+
+            <label>Fecha:</label>
+            <input type="text" name="fecha" value="{{ e.fecha }}" required>
+
+            <label>Lugar:</label>
+            <input type="text" name="lugar" value="{{ e.lugar }}" required>
+
+            <label>Categoría:</label>
+            <input type="text" name="categoria" value="{{ e.categoria }}" required>
+
+            <label>Descripción:</label>
+            <textarea name="descripcion" rows="6" required>{{ e.descripcion }}</textarea>
+
+            <hr>
+
+            <label>Costo inscripción:</label>
+            <input type="text" name="precio" value="{{ e.precio }}">
+
+            <label>Cupos:</label>
+            <input type="text" name="cupos" value="{{ e.cupos }}">
+
+            <label>Premio 1:</label>
+            <input type="text" name="premio1" value="{{ e.premio1 }}">
+
+            <label>Premio 2:</label>
+            <input type="text" name="premio2" value="{{ e.premio2 }}">
+
+            <label>Premio 3:</label>
+            <input type="text" name="premio3" value="{{ e.premio3 }}">
+        {% endif %}
+
+        <button type="submit">💾 Guardar cambios</button>
+    </form>
+
+    <a href="{{ volver }}">⬅ Volver sin guardar</a>
+</div>
+</body>
+</html>

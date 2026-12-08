@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/evento_detalle.css') }}">
+</head>
+<body>
+
+<div class="modal">
+  <div class="modal-header">
+    <div class="logo">⚽ SUEÑOS SPORTS</div>
+    <a href="/eventos"><button class="close">X</button></a>
+  </div>
+
+  <div class="badge-top"><span>{{ evento.deporte|upper if evento else 'FUTBOL' }}</span></div>
+
+  <h1>{{ evento.titulo if evento else 'Torneo de Futbol Primavera' }}</h1>
+
+  <div class="info-row">
+    <div class="info-block">
+      <div class="icon-circle">📅</div>
+      <div><small>Fecha</small><b>{{ evento.fecha if evento else '15 Mar 2026 • 10:00 AM' }}</b></div>
+    </div>
+    <div class="divider-vertical"></div>
+    <div class="info-block">
+      <div class="icon-circle">📍</div>
+      <div><small>Lugar</small><b>{{ evento.lugar if evento else 'Estadio Central • Cancha 1' }}</b></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">Descripción</h3>
+  <p class="desc-text">
+    {{ evento.descripcion if evento else 'Torneo amateur de fútbol 11v11 para celebrar la llegada de la primavera. 32 equipos, partidos de 30 minutos con arbitraje profesional, hidratación y primeros auxilios incluidos. Vive la pasión del fútbol en un ambiente familiar, seguro y competitivo, pensado para fomentar el deporte y la comunidad.' }}
+  </p>
+
+  <div class="grid-bottom">
+    <div>
+      <div class="item-row">
+        <div class="icon-circle">🏆</div>
+        <div>
+          <h4>Premios</h4>
+          <ul>
+            <li>{{ evento.premio1 if evento else 'Trofeo + medallas para campeón y subcampeón' }}</li>
+            <li>{{ evento.premio2 if evento else 'Premio MVP del torneo' }}</li>
+            <li>{{ evento.premio3 if evento else 'Kit deportivo para el equipo ganador' }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="item-row">
+        <div class="icon-circle">👥</div>
+        <div>
+          <h4>Categorías</h4>
+          <ul><li>{{ evento.categoria1 if evento else 'Sub-18' }}</li><li>{{ evento.categoria2 if evento else 'Adulto' }}</li></ul>
+        </div>
+      </div>
+
+      <div class="item-row">
+        <div class="icon-circle">🏷️</div>
+        <div>
+          <h4>Costo inscripción</h4>
+          <div class="free">{{ evento.precio if evento else 'Gratis' }}</div>
+          <small>Sin costo. Cupos limitados a {{ evento.cupos if evento else '32 equipos' }}.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="botones">
+    <a href="/eventos" style="flex:1"><button class="btn-cerrar">Cerrar</button></a>
+    {% if puede_editar %}
+      <a href="/eventos/editar/{{ evento.id }}" style="flex:1"><button class="btn-cerrar" style="background:#ff69b4; color:white;">✏️ Editar</button></a>
+    {% endif %}
+  </div>
+
+</div>
+
+</body>
+</html>

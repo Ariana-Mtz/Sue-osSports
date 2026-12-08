@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/deporte.css') }}">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <a href="/suenos">← Inicio</a> &nbsp;/&nbsp; Deportes &nbsp;/&nbsp; <b>{{ nombre|capitalize }}</b>
+</div>
+
+<div class="content">
+
+  {% if puede_editar %}
+    <div style="text-align:center; margin-bottom:15px;">
+      <a href="/deporte/{{ nombre }}/editar" style="background:#7b0640; color:white; padding:10px 20px; border-radius:10px; text-decoration:none; font-weight:bold;">Editar información</a>
+    </div>
+  {% endif %}
+
+  {% if nombre == 'futbol' %}
+    <h1 class="titulo-script">{{ info.titulo if info else 'Clases de futbol' }}</h1>
+    <p class="desc-top">{{ info.descripcion if info else 'Clases formativas de fútbol para jóvenes. Aprende técnica, trabajo en equipo y disciplina en un ambiente seguro y divertido.' }}</p>
+    <div class="media-box">
+      <video controls poster="https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=800">
+        <source src="{{ url_for('static', filename='videos/futbol.mp4') }}" type="video/mp4">
+      </video>
+    </div>
+    <h2 class="subtitulo">Sobre la clase</h2>
+    <p class="texto-sobre">Este curso está dirigido a estudiantes de nivel básico e intermedio que deseen mejorar sus habilidades en fútbol. Las clases combinan ejercicios prácticos, juegos de equipo y fundamentos técnicos para desarrollar coordinación, resistencia y juego limpio.</p>
+
+  {% elif nombre == 'basquetbol' %}
+    <h1 class="titulo-script">{{ info.titulo if info else 'Clases de basquetbol' }}</h1>
+    <p class="desc-top">{{ info.descripcion if info else 'Entrena tu puntería, agilidad y trabajo en equipo. Clases dinámicas para mejorar bote, tiro y defensa.' }}</p>
+    <div class="media-box">
+      <video controls poster="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=800">
+        <source src="{{ url_for('static', filename='videos/basquetbol.mp4') }}" type="video/mp4">
+      </video>
+    </div>
+    <h2 class="subtitulo">Sobre la clase</h2>
+    <p class="texto-sobre">Curso para jóvenes que quieren aprender fundamentos de básquetbol, desde manejo de balón hasta estrategias de juego en equipo. Ideal para todos los niveles.</p>
+
+  {% elif nombre == 'natacion' %}
+    <h1 class="titulo-script">{{ info.titulo if info else 'Clases de natación' }}</h1>
+    <p class="desc-top">{{ info.descripcion if info else 'Aprende a nadar con seguridad y técnica. Mejora tu resistencia y confianza en el agua.' }}</p>
+    <div class="media-box">
+      <video controls poster="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=800">
+        <source src="{{ url_for('static', filename='videos/natacion.mp4') }}" type="video/mp4">
+      </video>
+    </div>
+    <h2 class="subtitulo">Sobre la clase</h2>
+    <p class="texto-sobre">Clases adaptadas a principiantes e intermedios con enfoque en técnica de respiración, estilos y seguridad acuática.</p>
+
+  {% elif nombre == 'taekwondo' %}
+    <h1 class="titulo-script">{{ info.titulo if info else 'Clases de taekwondo' }}</h1>
+    <p class="desc-top">{{ info.descripcion if info else 'Disciplina, respeto y defensa personal. Desarrolla fuerza, flexibilidad y autocontrol.' }}</p>
+    <div class="media-box">
+      <video controls poster="https://images.unsplash.com/photo-1555597673-b21d5c935865?w=800">
+        <source src="{{ url_for('static', filename='videos/taekwondo.mp4') }}" type="video/mp4">
+      </video>
+    </div>
+    <h2 class="subtitulo">Sobre la clase</h2>
+    <p class="texto-sobre">Entrenamiento integral que combina técnica de patadas, formas y valores del taekwondo para jóvenes.</p>
+
+  {% elif nombre == 'voleibol' %}
+    <h1 class="titulo-script">{{ info.titulo if info else 'Clases de voleibol' }}</h1>
+    <p class="desc-top">{{ info.descripcion if info else 'Saque, remate y trabajo en equipo. Aprende voleibol en un ambiente divertido y competitivo.' }}</p>
+    <div class="media-box">
+      <video controls poster="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800">
+        <source src="{{ url_for('static', filename='videos/voleibol.mp4') }}" type="video/mp4">
+      </video>
+    </div>
+    <h2 class="subtitulo">Sobre la clase</h2>
+    <p class="texto-sobre">Clases para mejorar técnica de recepción, colocación y remate, fortaleciendo la comunicación en cancha.</p>
+
+  {% endif %}
+
+</div>
+
+<div class="footer">Deportivo telpacates 2026</div>
+
+</body>
+</html>

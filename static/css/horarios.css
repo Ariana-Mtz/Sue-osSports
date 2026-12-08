@@ -1,0 +1,96 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:Arial, sans-serif;
+  background:#d2bbd2;
+}
+
+.header{
+  background:#1D1042;
+  color:rgb(244, 243, 243);
+  padding:14px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header .logo{ font-weight:800; font-size:18px; }
+
+.header nav a{
+  color:rgb(232, 211, 225);
+  text-decoration:none;
+  margin-left:22px;
+  font-size:14px;
+  opacity:0.9;
+}
+
+.header nav .btn-admin{
+  background:#FF5A8A;
+  padding:7px 16px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+.container{
+  padding:24px 34px;
+}
+
+h1{
+  font-size:38px;
+  font-weight:800;
+  color:#1D1238;
+  margin-bottom:18px;
+}
+
+.filtros{
+  display:flex;
+  gap:10px;
+  margin-bottom:22px;
+  flex-wrap:wrap;
+}
+
+.filtros button{
+  padding:8px 18px;
+  border-radius:10px;
+  border:1.5px solid #c89bbd;
+  background:rgb(211, 141, 190);
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.filtros button.active{
+  background:#2B1B4A;
+  color:white;
+  border-color:#2B1B4A;
+}
+
+.card-horario{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:rgb(218, 204, 216);
+  border:1px solid #cdb9c3;
+  border-radius:16px;
+  padding:14px 18px;
+  margin-bottom:14px;
+}
+
+.card-horario img{
+  width:92px;
+  height:62px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.card-horario h3{
+  font-size:15px;
+  color:#1D1238;
+  margin-bottom:4px;
+}
+
+.card-horario p{
+  font-size:13px;
+  color:#5A4D66;
+  line-height:1.4;
+}

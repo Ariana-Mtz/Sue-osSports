@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/suenos.css') }}">
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">SUEÑOS SPORTS</div>
+  <nav>
+    <a href="/suenos">Inicio</a>
+    <a href="/horarios">Horarios</a>
+    <a href="/eventos">Eventos</a>
+    <a href="/admin">Admin</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <h1>Complejo Deportivo El Tepalcates<br>Elige tu deporte y vuelve<br>a la acción</h1>
+  <p>Entrena, compite y disfruta de nuestras instalaciones deportivas</p>
+</div>
+
+<div class="deportes">
+  <div class="card">
+    <div class="icono">⚽</div>
+    <h3>Fútbol</h3>
+    <a href="/deporte/futbol"><button class="btn-ver">Ver</button></a>
+  </div>
+
+  <div class="card">
+    <div class="icono">🏀</div>
+    <h3>Básquetbol</h3>
+    <a href="/deporte/basquetbol"><button class="btn-ver">Ver</button></a>
+  </div>
+
+  <div class="card">
+    <div class="icono">🏊</div>
+    <h3>Natación</h3>
+    <a href="/deporte/natacion"><button class="btn-ver">Ver</button></a>
+  </div>
+
+  <div class="card">
+    <div class="icono">🥋</div>
+    <h3>Taekwondo</h3>
+    <a href="/deporte/taekwondo"><button class="btn-ver">Ver</button></a>
+  </div>
+
+  <div class="card">
+    <div class="icono">🏐</div>
+    <h3>Voleibol</h3>
+    <a href="/deporte/voleibol"><button class="btn-ver">Ver</button></a>
+  </div>
+</div>
+
+</body>
+</html>

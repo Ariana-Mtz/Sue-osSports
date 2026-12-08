@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/horarios.css') }}">
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">SUEÑOS SPORTS</div>
+  <nav>
+    <a href="/suenos">Inicio</a>
+    <a href="/horarios">Horarios</a>
+    <a href="/eventos">Eventos</a>
+    <a href="/admin" class="btn-admin">Admin</a>
+  </nav>
+</div>
+
+<div class="container">
+  <h1>Horarios disponibles</h1>
+
+  <div class="filtros">
+    <button class="active" onclick="filtrar('todos', this)">Todos</button>
+    <button onclick="filtrar('futbol', this)">Futbol</button>
+    <button onclick="filtrar('basquetbol', this)">Basquetbol</button>
+    <button onclick="filtrar('natacion', this)">Natacion</button>
+    <button onclick="filtrar('taekwondo', this)">Taekwondo</button>
+    <button onclick="filtrar('voleibol', this)">Voleibol</button>
+  </div>
+
+  <div id="lista">
+
+    <!-- APARTADO 1 - FUTBOL -->
+    <div class="card-horario" data-cat="futbol">
+      <img src="https://images.unsplash.com/photo-1553778263-73a83bab9b0c?w=300">
+      <div>
+        <h3>⚽ Futbol</h3>
+        <p>Día: {{ horarios[0].dia if horarios|length > 0 else 'Lunes y Miércoles - 17:00-18:30' }}</p>
+        <p>Coach: {{ horarios[0].coach if horarios|length > 0 else 'Javier Morales' }} - {{ horarios[0].precio if horarios|length > 0 else '$120 MXN' }}</p>
+        {% if puede_editar and horarios|length > 0 %}
+          <a href="/horarios/editar/{{ horarios[0].id }}"><button style="background:#ff69b4; color:white; border:none; padding:6px 14px; border-radius:8px; margin-top:6px; cursor:pointer;">✏️ Editar</button></a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- APARTADO 2 - BASQUETBOL -->
+    <div class="card-horario" data-cat="basquetbol">
+      <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400">
+      <div>
+        <h3>🏀 Basquetbol</h3>
+        <p>Día: {{ horarios[1].dia if horarios|length > 1 else 'Martes y Jueves - 16:00-17:30' }}</p>
+        <p>Coach: {{ horarios[1].coach if horarios|length > 1 else 'Mariana López' }} - {{ horarios[1].precio if horarios|length > 1 else '$130 MXN' }}</p>
+        {% if puede_editar and horarios|length > 1 %}
+          <a href="/horarios/editar/{{ horarios[1].id }}"><button style="background:#ff69b4; color:white; border:none; padding:6px 14px; border-radius:8px; margin-top:6px; cursor:pointer;">✏️ Editar</button></a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- APARTADO 3 - NATACION -->
+    <div class="card-horario" data-cat="natacion">
+      <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400">
+      <div>
+        <h3>🏊 Natacion</h3>
+        <p>Día: {{ horarios[2].dia if horarios|length > 2 else 'Lunes y Miércoles - 18:00-19:00' }}</p>
+        <p>Coach: {{ horarios[2].coach if horarios|length > 2 else 'Carlos Ruiz' }} - {{ horarios[2].precio if horarios|length > 2 else '$150 MXN' }}</p>
+        {% if puede_editar and horarios|length > 2 %}
+          <a href="/horarios/editar/{{ horarios[2].id }}"><button style="background:#ff69b4; color:white; border:none; padding:6px 14px; border-radius:8px; margin-top:6px; cursor:pointer;">✏️ Editar</button></a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- APARTADO 4 - TAEKWONDO -->
+    <div class="card-horario" data-cat="taekwondo">
+      <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?w=400">
+      <div>
+        <h3>🥋 Taekwondo</h3>
+        <p>Día: {{ horarios[3].dia if horarios|length > 3 else 'Martes y Jueves - 17:30-18:30' }}</p>
+        <p>Coach: {{ horarios[3].coach if horarios|length > 3 else 'Sofía Kang' }} - {{ horarios[3].precio if horarios|length > 3 else '$140 MXN' }}</p>
+        {% if puede_editar and horarios|length > 3 %}
+          <a href="/horarios/editar/{{ horarios[3].id }}"><button style="background:#ff69b4; color:white; border:none; padding:6px 14px; border-radius:8px; margin-top:6px; cursor:pointer;">✏️ Editar</button></a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- APARTADO 5 - VOLEIBOL -->
+    <div class="card-horario" data-cat="voleibol">
+      <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=400">
+      <div>
+        <h3>🏐 Voleibol</h3>
+        <p>Día: {{ horarios[4].dia if horarios|length > 4 else 'Viernes y Sábado - 10:00-11:30' }}</p>
+        <p>Coach: {{ horarios[4].coach if horarios|length > 4 else 'Andrea Torres' }} - {{ horarios[4].precio if horarios|length > 4 else '$110 MXN' }}</p>
+        {% if puede_editar and horarios|length > 4 %}
+          <a href="/horarios/editar/{{ horarios[4].id }}"><button style="background:#ff69b4; color:white; border:none; padding:6px 14px; border-radius:8px; margin-top:6px; cursor:pointer;">✏️ Editar</button></a>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function filtrar(cat, btn){
+  document.querySelectorAll('.filtros button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card-horario').forEach(card=>{
+    if(cat==='todos' || card.dataset.cat===cat) card.style.display='flex';
+    else card.style.display='none';
+  });
+}
+</script>
+
+</body>
+</html>

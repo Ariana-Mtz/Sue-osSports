@@ -1,0 +1,18 @@
+<style>
+  body { font-family: Arial; background: #f5f5f5; }
+  .card-admin { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 0 10px #ccc; }
+  .btn-editar { background: #ff8fb2; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  .btn-eliminar { background: #ddd; border: none; border-radius: 8px; cursor: pointer; }
+</style>
+
+<div class="card-admin" style="max-width:500px; margin:40px auto;">
+  <h2>Editar deportes de {{ user.nombre }}</h2>
+  <p>{{ user.email }}</p>
+  <form method="POST">
+    <label>Deportes:</label><br>
+    <input type="text" name="deportes" value="{{ user.deportes }}" style="width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc;">
+    <br>
+    <button type="submit" class="btn-editar" style="padding:10px 20px;">Guardar cambios</button>
+    <a href="/admin"><button type="button" class="btn-eliminar" style="padding:10px 20px;">Cancelar</button></a>
+  </form>
+</div>

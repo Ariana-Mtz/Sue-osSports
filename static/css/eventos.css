@@ -1,0 +1,97 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:Arial, sans-serif;
+  background:#e0ddf2;
+}
+
+.header{
+  background:#51427a;
+  color:white;
+  padding:14px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header .logo{ font-weight:800; font-size:18px; }
+.header nav a{ color:white; text-decoration:none; margin-left:22px; font-size:14px; }
+.header nav .btn-admin{ background:#633442; padding:7px 16px; border-radius:8px; font-weight:700; }
+
+.container{
+  padding:32px 36px;
+}
+
+h1{
+  font-size:38px;
+  font-weight:800;
+  color:#2B1B4A;
+  margin-bottom:28px;
+}
+
+.grid-eventos{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:24px;
+}
+
+.card-evento{
+  background:white;
+  border-radius:18px;
+  padding:22px 22px 20px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.06);
+}
+
+.badge{
+  display:inline-block;
+  background:#2B1B4A;
+  color:white;
+  font-size:10px;
+  font-weight:800;
+  padding:6px 12px;
+  border-radius:8px;
+  margin-bottom:14px;
+  letter-spacing:0.5px;
+}
+
+.card-evento h2{
+  font-size:20px;
+  font-weight:800;
+  color:#342751;
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.info{
+  font-size:13px;
+  color:#564083;
+  margin-bottom:6px;
+  font-weight:600;
+}
+
+.info span{ opacity:0.8; }
+
+.desc{
+  font-size:13px;
+  color:#5A4D66;
+  line-height:1.4;
+  margin-top:12px;
+  margin-bottom:18px;
+  min-height:60px;
+}
+
+.btn-detalles{
+  width:100%;
+  background:#585277;
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+
+@media(max-width:900px){
+  .grid-eventos{ grid-template-columns:1fr; }
+}

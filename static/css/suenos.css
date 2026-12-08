@@ -1,0 +1,89 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  font-family:Arial, sans-serif;
+  background:#F5F5F5;
+}
+
+.header{
+  background:#7c5d7c;
+  color:white;
+  padding:16px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.header .logo{
+  font-weight:800;
+  font-size:20px;
+}
+
+.header nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:24px;
+  font-size:14px;
+  opacity:0.9;
+}
+
+.hero{
+  height:380px;
+  background: linear-gradient(rgba(60,50,80,0.6), rgba(105, 66, 122, 0.6)), 
+  url('https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9') center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:52px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+.hero p{
+  margin-top:16px;
+  font-size:16px;
+  opacity:0.9;
+}
+
+.deportes{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:18px;
+  padding:26px;
+  background:white;
+}
+
+.card{
+  background:#EDE5E7;
+  border-radius:20px;
+  padding:22px 10px 16px;
+  text-align:center;
+}
+
+.card .icono{
+  font-size:54px;
+  margin-bottom:12px;
+}
+
+.card h3{
+  font-size:14px;
+  margin-bottom:10px;
+  color:#1A1A1A;
+}
+
+.card .btn-ver{
+  background:#5A4452;
+  color:white;
+  border:none;
+  padding:8px 20px;
+  border-radius:20px;
+  font-size:13px;
+  cursor:pointer;
+}

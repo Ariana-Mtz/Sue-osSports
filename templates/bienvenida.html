@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bienvenida.css') }}">
+</head>
+<body>
+
+<div class="top-bar">Activate + chimal</div>
+
+<div class="lang">
+  <a href="/lang/es" class="{% if session.get('lang','es')=='es' %}active{% endif %}">ES</a>
+  <a href="/lang/en" class="{% if session.get('lang')=='en' %}active{% endif %}">EN</a>
+</div>
+
+<div class="container">
+  <div class="logo-box">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Sueños Sports">
+  </div>
+
+  {% if session.get('lang') == 'en' %}
+    <div class="text-bienvenida">Welcome</div>
+    <div class="text-suenos">Sueños Sports</div>
+    <div class="botones">
+      <a href="/login"><button class="btn btn-login">Login</button></a>
+      <a href="/register"><button class="btn btn-register">Register</button></a>
+    </div>
+  {% else %}
+    <div class="text-bienvenida">Bienvenid@</div>
+    <div class="text-suenos">Sueños Sports</div>
+    <div class="botones">
+      <a href="/login"><button class="btn btn-login">Iniciar sesión</button></a>
+      <a href="/register"><button class="btn btn-register">Registrarse</button></a>
+    </div>
+  {% endif %}
+</div>
+
+</body>
+</html>

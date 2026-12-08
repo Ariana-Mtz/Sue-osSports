@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+
+<div class="card">
+  <h1 class="title">Crear tu cuenta</h1>
+
+  <form action="/register" method="POST">
+    <div class="input-group">
+      <input type="text" name="nombre" placeholder="Nombre completo" required>
+    </div>
+
+    <div class="input-group">
+      <input type="email" name="email" placeholder="Correo electrónico" required>
+    </div>
+
+    <div class="input-group">
+      <input type="password" name="password" placeholder="Contraseña" required>
+    </div>
+
+    <button type="submit" class="btn-crear">Crear cuenta</button>
+  </form>
+
+  <div class="bottom-text">
+    Ya tienes cuenta
+    <a href="/login">Inicia sesión</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+.top-bar{
+  background:#3D3A7A;
+  color:white;
+  text-align:center;
+  padding:14px 0;
+  font-family:Arial;
+  font-size:15px;
+  letter-spacing:0.5px;
+}
+
+body{
+  background:#A88BB8;
+  font-family:Arial, sans-serif;
+  min-height:100vh;
+}
+
+.container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding-top:60px;
+}
+
+.logo-box{
+  width:520px;
+  max-width:90%;
+  background:white;
+  box-shadow:0 8px 25px rgba(0,0,0,0.25);
+  border:1px solid #ddd;
+}
+
+.logo-box img{
+  width:100%;
+  display:block;
+}
+
+.text-bienvenida{
+  font-family:'Great Vibes', 'Brush Script MT', cursive;
+  font-size:62px;
+  color:white;
+  margin-top:22px;
+  font-style:italic;
+}
+
+.text-suenos{
+  font-family:'Great Vibes', 'Brush Script MT', cursive;
+  font-size:34px;
+  color:#1A1A1A;
+  margin-top:6px;
+  font-style:italic;
+}
+
+.botones{
+  margin-top:26px;
+  display:flex;
+  gap:14px;
+}
+
+.btn{
+  padding:12px 26px;
+  border-radius:28px;
+  border:none;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.btn-login{
+  background:#6A5B6B;
+  color:white;
+}
+
+.btn-register{
+  background:transparent;
+  border:1.5px solid #6A5B6B;
+  color:#5A4D5B;
+}
+
+.lang{
+  position:absolute;
+  top:62px;
+  right:20px;
+}
+
+.lang a{
+  text-decoration:none;
+  color:white;
+  border:1px solid white;
+  padding:5px 12px;
+  border-radius:20px;
+  margin-left:6px;
+  font-size:13px;
+}
+
+.lang .active{
+  background:white;
+  color:#3D3A7A;
+}

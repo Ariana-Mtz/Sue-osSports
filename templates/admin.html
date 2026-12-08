@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="header">
+    <b>SUEÑOS SPORTS</b>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/suenos">Sueños</a>
+        <a href="/eventos">Eventos</a>
+        <a href="/horarios">Horarios</a>
+        <a href="/admin" class="active">Admin</a>
+    </nav>
+</div>
+
+<div class="container-admin">
+    <h1 class="titulo-cursiva">Panel de Administración</h1>
+    <p class="desc">Gestiona usuarios. Admin principal: Irene</p>
+
+    <div style="margin-bottom:18px; display:flex; gap:10px;">
+        <input type="text" id="busqueda" placeholder="Buscar por nombre o email" onkeyup="buscar()" style="flex:1; padding:10px 14px; border-radius:20px; border:none; outline:none;">
+        {% if mi_correo == admin_email %}
+        <form action="/admin/agregar" method="POST" style="display:flex; gap:8px;">
+            <input name="nombre" placeholder="Nombre" required style="padding:10px; border-radius:20px; border:none;">
+            <input name="email" placeholder="Email" required style="padding:10px; border-radius:20px; border:none;">
+            <input name="deportes" placeholder="Deportes" required style="padding:10px; border-radius:20px; border:none;">
+            <button type="submit" class="btn" style="border:none; cursor:pointer;">+ Agregar usuario</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <table>
+        <tr>
+            <th>USUARIO</th>
+            <th>EMAIL</th>
+            <th>DEPORTES</th>
+            <th>ACCIONES</th>
+        </tr>
+        {% for u in usuarios %}
+        <tr class="row">
+            <td><b>{{ u.nombre }}</b><br><span class="rol">{{ u.email }}</span></td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.deportes }}</td>
+            <td>
+                <a href="/admin/editar/{{ u.id }}" class="btn">✎ Editar</a>
+                {% if mi_correo == admin_email and u.email != admin_email %}
+                <a href="/admin/eliminar/{{ u.id }}" class="btn2">🗑️ Eliminar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="btns-admin">
+        <a href="/" class="btn">Volver al inicio</a>
+        <a href="/logout" class="btn2">Cerrar sesión</a>
+    </div>
+</div>
+
+<script>
+  function buscar() {
+    let q = document.getElementById('busqueda').value.toLowerCase();
+    document.querySelectorAll('.row').forEach(r => { r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none'; });
+  }
+</script>
+
+</body>
+</html>

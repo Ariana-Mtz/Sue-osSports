@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/eventos.css') }}">
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">SUEÑOS SPORTS</div>
+  <nav>
+    <a href="/suenos">Inicio</a>
+    <a href="/horarios">Horarios</a>
+    <a href="/eventos">Eventos</a>
+    <a href="/admin" class="btn-admin">Admin</a>
+  </nav>
+</div>
+
+<div class="container">
+  <h1>Proximos eventos</h1>
+
+  <div class="grid-eventos">
+
+    <!-- APARTADO 1 - FÚTBOL -->
+    <div class="card-evento">
+      <div class="badge">{{ eventos[0].categoria if eventos|length > 0 else '⚽ FÚTBOL' }}</div>
+      <h2>{{ eventos[0].titulo if eventos|length > 0 else 'Torneo de Futbol Primavera' }}</h2>
+      <p class="info">🗓️ {{ eventos[0].fecha if eventos|length > 0 else '15 Mar 2026 • 10:00 AM' }}</p>
+      <p class="info">📍 {{ eventos[0].lugar if eventos|length > 0 else 'Estadio Central • Cancha 1' }}</p>
+      <p class="desc">{{ eventos[0].descripcion if eventos|length > 0 else 'Competencia amistosa para celebrar la llegada de la primavera. Equipos mixtos, categorías sub-18 y adulto.' }}</p>
+      <a href="/evento/1"><button class="btn-detalles">Ver detalles</button></a>
+      {% if puede_editar and eventos|length > 0 %}
+        <a href="/eventos/editar/{{ eventos[0].id }}"><button class="btn-detalles" style="background:#975d7a; margin-top:8px;">✏️ Editar</button></a>
+      {% endif %}
+    </div>
+
+    <!-- APARTADO 2 - BÁSQUETBOL -->
+    <div class="card-evento">
+      <div class="badge">{{ eventos[1].categoria if eventos|length > 1 else '🏀 BÁSQUETBOL' }}</div>
+      <h2>{{ eventos[1].titulo if eventos|length > 1 else 'Liga de Basquetbol Juvenil' }}</h2>
+      <p class="info">🗓️ {{ eventos[1].fecha if eventos|length > 1 else '22 Mar 2026 • 4:00 PM' }}</p>
+      <p class="info">📍 {{ eventos[1].lugar if eventos|length > 1 else 'Polideportivo Norte • Pista 2' }}</p>
+      <p class="desc">{{ eventos[1].descripcion if eventos|length > 1 else 'Liga juvenil de 6 semanas. Equipos sub-16 competirán cada sábado.' }}</p>
+      <a href="/evento/2"><button class="btn-detalles">Ver detalles</button></a>
+      {% if puede_editar and eventos|length > 1 %}
+        <a href="/eventos/editar/{{ eventos[1].id }}"><button class="btn-detalles" style="background:#975d7a; margin-top:8px;">✏️ Editar</button></a>
+      {% endif %}
+    </div>
+
+    <!-- APARTADO 3 - NATACIÓN -->
+    <div class="card-evento">
+      <div class="badge">{{ eventos[2].categoria if eventos|length > 2 else '🏊 NATACIÓN' }}</div>
+      <h2>{{ eventos[2].titulo if eventos|length > 2 else 'Competencia de Natacion Anual' }}</h2>
+      <p class="info">🗓️ {{ eventos[2].fecha if eventos|length > 2 else '05 Abr 2026 • 9:00 AM' }}</p>
+      <p class="info">📍 {{ eventos[2].lugar if eventos|length > 2 else 'Complejo Acuático • Piscina Olímpica' }}</p>
+      <p class="desc">{{ eventos[2].descripcion if eventos|length > 2 else 'Evento anual de natación con categorías desde juvenil hasta adulto. Carreras de 50m, 100m y relevo 4x50m.' }}</p>
+      <a href="/evento/3"><button class="btn-detalles">Ver detalles</button></a>
+      {% if puede_editar and eventos|length > 2 %}
+        <a href="/eventos/editar/{{ eventos[2].id }}"><button class="btn-detalles" style="background:#975d7a; margin-top:8px;">✏️ Editar</button></a>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
