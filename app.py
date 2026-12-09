@@ -1,3 +1,5 @@
+import webbrowser
+import threading
 from flask import Flask, render_template, session, redirect, request, flash
 from flask_sqlalchemy import SQLAlchemy
 from flask_babel import Babel
@@ -273,5 +275,10 @@ with app.app_context():
         db.session.add(Evento(titulo="Competencia de Natacion Anual", fecha="05 Abr 2026 • 9:00 AM", lugar="Complejo Acuático • Piscina Olímpica", categoria="🏊 NATACIÓN", descripcion="Evento anual de natación con categorías desde juvenil hasta adulto. Carreras de 50m, 100m y relevo 4x50m.", precio="$60 MXN", cupos="50 nadadores"))
         db.session.commit()
 
-if __name__=='__main__':
-    app.run(debug=True)
+def abrir_navegador():
+    webbrowser.open_new("http://127.0.0.1:5000")
+
+
+if __name__ == "__main__":
+    threading.Timer(1.0, abrir_navegador).start()
+    app.run(debug=False)
